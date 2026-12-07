@@ -16,7 +16,7 @@ CLIENT_BASE es el rol para un nodo fijo en tu techo. Ayuda a que tus otros nodos
 ### Paso 1. Prepáralo en la mesa
 
 1. Conecta la antena **antes** de darle energía. Transmitir sin antena puede dañar el radio.
-2. Con el nodo base, haz los pasos 2 al 5 de la [guía de portátiles](meshtastic-pr-cliente-vs-mute.md#tu-primer-nodo-paso-a-paso): firmware, Bluetooth, región y nombre.
+2. Con el nodo base, haz los pasos 2 al 5 de la [guía de portátiles](meshtastic-pr-cliente-vs-mute.md#tu-primer-nodo-paso-a-paso): firmware, Bluetooth, región y nombre. Usa un nombre distinto al de tu portátil, como `Coquí Base` (Short Name `COQB`), y no pongas tu dirección.
 
 **Debes ver:** el BASE conectado en la app, con región `US` y preset `LONG_FAST`.
 

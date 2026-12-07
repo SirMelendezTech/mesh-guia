@@ -183,7 +183,7 @@ No uses ROUTER_LATE para:
 1. **Recoge datos durante 2 a 4 semanas como CLIENT.** Anota los vecinos directos, el SNR, ChUtil, AirUtilTX y los traceroutes desde el sitio y hacia él.
 2. **Haz el análisis de línea de vista.** Confirma qué zonas cubre de verdad.
 3. **Preséntalo a la comunidad.** Comparte los datos y confirma que no hay otro router cubriendo esa zona.
-4. **Configúralo en el sitio** (sección 6): Admin Keys, favoritos de los routers vecinos, posición fija y PIN de Bluetooth.
+4. **Configúralo en el sitio** (sección 6): un nombre que diga dónde está, como `PR-JAY-CerroPunta` (Short Name `CPTA`), Admin Keys, favoritos de los routers vecinos, posición fija y PIN de Bluetooth.
 5. **Cambia el rol** a ROUTER o ROUTER_LATE.
 6. **Coordina los favoritos mutuos** con los operadores de los routers vecinos.
 7. **Vigílalo durante 1 o 2 semanas** (sección 7). Si hay problemas, devuélvelo a CLIENT.
