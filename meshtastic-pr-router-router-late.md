@@ -7,6 +7,8 @@ Para nodos de infraestructura, y para decidir cuándo un CLIENT puede pasar a se
 - Firmware estable: **2.7.26**
 - Última revisión: noviembre 2026
 
+**Si es tu primer nodo, no empieces aquí.** Empieza por [Tu primer nodo, paso a paso](meshtastic-pr-cliente-vs-mute.md#tu-primer-nodo-paso-a-paso). Para el techo de tu casa, usa [CLIENT_BASE](meshtastic-pr-client-base.md#tu-primer-nodo-base-paso-a-paso).
+
 ## 1. Primero, los favoritos en un ROUTER
 
 En un ROUTER o ROUTER_LATE, los favoritos sirven sobre todo para una cosa: ahorrar saltos (hops) entre routers. Eso se llama Zero-Cost Hops y funciona desde el firmware 2.7.11.
@@ -171,7 +173,7 @@ No uses ROUTER_LATE para:
 
 ### Herramientas para recoger datos antes de promover un nodo
 
-- **Los mapas web de PRMSH** (`malla.prmsh.com` y `meshview.prmsh.com`): vecinos, SNR y uso del canal. El nodo candidato necesita OK to MQTT y Neighbor Info encendidos para que salgan sus datos.
+- **Los mapas web de PRMSH** (`malla.prmsh.com` y `meshview.prmsh.com`): vecinos, SNR y uso del canal. El nodo candidato necesita OK to MQTT encendido. Sus vecinos solo salen si Neighbor Info llega a MQTT (ver §6.1).
 - **Traceroutes** hacia el candidato desde varios puntos de la isla.
 - **Un análisis de línea de vista** (viewshed) del sitio.
 - **Las lecturas de ChUtil y AirUtilTX** del propio nodo en la app.
@@ -217,6 +219,8 @@ Intervalos para nodos fijos, tomados de las recomendaciones de PRMSH (https://me
 | Security | Admin Keys | De 2 o 3 operadores | De 2 o 3 operadores |
 | Bluetooth | Pairing Mode | Fixed PIN propio | Fixed PIN propio |
 
+**Neighbor Info:** en el canal público, con el nombre y la clave de fábrica, el firmware no envía los vecinos por radio aunque Transmit Over LoRa esté encendido ([documentación oficial](https://meshtastic.org/docs/configuration/module/neighbor-info/)). Los vecinos solo llegan a la app conectada y a MQTT, si tu nodo lo usa.
+
 **Por qué la precisión más alta:** los mapas de `malla.prmsh.com` y `meshview.prmsh.com` dibujan los traceroutes y los vecinos con la posición de cada nodo. Si la posición del router está a una milla de donde está de verdad, las líneas salen torcidas y no sabes qué cerro escucha a cuál. Un cerro o una torre no es la casa de nadie.
 
 En el canal primario (LongFast), el firmware no deja pasar de 729 m (2392 ft), aunque escojas la posición exacta. La posición exacta solo sale en un canal privado con PSK propio.
@@ -226,13 +230,13 @@ En el canal primario (LongFast), el firmware no deja pasar de 729 m (2392 ft), a
 1. Conecta la app al nodo por Bluetooth, en el sitio.
 2. Settings → Security → añade las Admin Keys de los operadores → Save.
 3. En Nodes, marca como favoritos los ROUTER y ROUTER_LATE vecinos que escucha directo.
-4. Settings → Radio Configuration → LoRa → Region `US`, el preset, Hop Limit 3 y TX Power → Save.
+4. Settings → Radio Configuration → LoRa → Region `US`, el preset, Hop Limit 3, TX Power y OK to MQTT encendido → Save.
 5. Settings → Radio Configuration → Position → Fixed Position encendido, Smart Position apagado e intervalo largo → Save.
 6. Settings → Channels → toca el canal primario → deja la posición encendida y escoge en la barra 729 m (2392 ft) → Save.
 7. Settings → Radio Configuration → Bluetooth → Fixed PIN → Save.
 8. Settings → Module Configuration → Telemetry → Device y Environment cada 6 horas, Power cada 1 hora → Save.
 9. Settings → Module Configuration → Neighbor Info → Enabled y Transmit Over LoRa, cada 11 horas → Save.
-10. Por último: Settings → Radio Configuration → Device → Role = Router o Router Late → Save.
+10. Por último: Settings → Radio Configuration → Device → Node Info Broadcast = 6 horas y Role = Router o Router Late → Save.
 11. Desde tu portátil, prueba la Remote Administration antes de irte del sitio.
 
 ### 6.3 iOS, iPadOS y macOS
@@ -241,13 +245,13 @@ En el canal primario (LongFast), el firmware no deja pasar de 729 m (2392 ft), a
 2. Settings → App Settings → Administration encendido.
 3. Settings → Radio Configuration → Security → añade las Admin Keys → Save.
 4. En Nodes, marca como Favorite los ROUTER y ROUTER_LATE vecinos que escucha directo.
-5. Settings → LoRa → Region `United States`, el preset, Number of Hops = 3 y Transmit Power → Save.
+5. Settings → LoRa → Region `United States`, el preset, Number of Hops = 3, Transmit Power y OK to MQTT encendido → Save.
 6. Settings → Position → Fixed Position encendido, Smart Position apagado e intervalo largo → Save.
 7. Settings → Radio Configuration → Channels → toca el canal primario → deja la posición encendida y escoge en la barra 729 m (2392 ft) → Save.
 8. Settings → Bluetooth → Fixed PIN → Save.
 9. Settings → Module Configuration → Telemetry → Device y Environment cada 6 horas, Power cada 1 hora → Save.
 10. Settings → Module Configuration → Neighbor Info → Enabled y Transmit Over LoRa, cada 11 horas → Save.
-11. Por último: Settings → Radio Configuration → Device → Device Role = Router o Router Late → Save.
+11. Por último: Settings → Radio Configuration → Device → Node Info Broadcast Interval = Six Hours y Device Role = Router o Router Late → Save.
 12. Desde tu portátil, prueba la Remote Administration antes de irte del sitio.
 
 **Por qué el rol va al final:** los routers intentan dormir más para ahorrar energía, y en algunos equipos eso hace que la conexión Bluetooth sea menos estable. Deja todo configurado antes de cambiar el rol.

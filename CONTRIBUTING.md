@@ -41,7 +41,7 @@ Para nodos portátiles: en la mano, en la mochila o en el carro.
 
 - Autor: WP4TZV
 - Malla: Puerto Rico, región US (902–928 MHz)
-- Firmware estable: **v1.18.0**
+- Firmware estable: **v1.19.0**
 - Última revisión: noviembre 2026
 ```
 

@@ -4,8 +4,8 @@ Para infraestructura fija (techos, torres, montañas, equipos solares), configur
 
 - Autor: WP4TZV
 - Malla: Puerto Rico, región US (902–928 MHz)
-- Firmware estable: **v1.18.0**
-- Última revisión: noviembre 2026
+- Firmware estable: **v1.19.0**
+- Última revisión: diciembre 2026
 
 ## 1. Resumen rápido
 
@@ -19,6 +19,106 @@ Para infraestructura fija (techos, torres, montañas, equipos solares), configur
 | ¿Dónde se administra? | App MeshCore → Contacts → el repeater → Remote Management |
 
 La altura y la energía estable valen más que la potencia. Un repeater en un cerro con línea de vista sirve más que diez en techos de urbanización.
+
+## Tu primer Repeater, paso a paso
+
+Si es tu primer Repeater, sigue estos pasos en orden. El resto de la guía es para consultar.
+
+**Necesitas dos nodos.** El Repeater no se conecta por Bluetooth. Tu teléfono habla con tu Companion, y el Companion habla con el Repeater por radio:
+
+```text
+Teléfono  ── Bluetooth ──  Companion  ── radio LoRa ──  Repeater
+```
+
+### Paso 1. Prepara los nodos
+
+1. Ten tu Companion listo y conectado a la app. Si no lo tienes, empieza por la [guía de Companion](meshcore-companion-pr.md).
+2. Busca el nodo que va a ser Repeater, un cable USB que pase datos y una computadora con Chrome o Edge.
+3. **Conecta la antena del Repeater antes de darle energía.** Transmitir sin antena puede dañar el radio.
+
+**Debes ver:** tu Companion conectado en la app.
+
+### Paso 2. Instala el firmware
+
+1. Conecta el Repeater a la computadora por USB.
+2. Abre <https://flasher.meshcore.io/> y escoge tu nodo.
+3. Escoge Repeater y la versión v1.19.0.
+4. Si el nodo es nuevo o tenía otro firmware, usa *Erase*. Borra todo lo que tenía guardado.
+5. Instala y espera a que termine. No desconectes el cable.
+
+**Debes ver:** el instalador termina sin errores.
+
+**Si la computadora no encuentra el nodo:** prueba otro cable. Muchos cables USB solo cargan.
+
+### Paso 3. Configúralo por USB
+
+No te saltes este paso. Si el radio del Repeater no es igual al de tu Companion, no se escuchan y no puedes entrar desde la app.
+
+1. Con el cable todavía conectado, abre <https://config.meshcore.io/> y conecta el Repeater.
+2. Pon estos valores:
+
+| Ajuste | Qué poner |
+|---|---|
+| Preset | USA/Canada (Recommended) |
+| Nombre | `PR-<PUEBLO>-<SITIO>`, por ejemplo `PR-JAY-CerroPunta` |
+| Contraseña de admin | Una tuya. La de fábrica es `password` y todo el mundo la sabe |
+
+3. Guarda los cambios. Anota la contraseña: la necesitas en el paso 4.
+4. Cierra esa página, vuelve a <https://flasher.meshcore.io/> y abre la consola (*Console*). Escribe estos comandos, uno a la vez:
+
+```text
+set path.hash.mode 1
+get path.hash.mode
+get radio
+```
+
+**Debes ver:** `1` en el path hash (quiere decir 2 bytes) y 910.525, 62.5, 7 y 5 en el radio.
+
+### Paso 4. Entra desde la app
+
+1. Deja el Repeater encendido cerca de ti. Escribe `advert` en la consola para que se anuncie.
+2. En la app, abre Contacts y busca el nombre de tu Repeater.
+3. Tócalo y luego toca Remote Management. Espera el temporizador y toca Continue.
+4. Escribe la contraseña de admin y toca Login.
+
+**Debes ver:** la pantalla de administración de tu Repeater.
+
+**Si no aparece o no te deja entrar:** ve a §9.
+
+### Paso 5. Termina los ajustes
+
+En Remote Management → Settings:
+
+1. **Latitude / Longitude:** las coordenadas de donde lo vas a montar. Si es tu casa, usa 2 decimales para que el mapa no enseñe tu calle.
+2. **Owner info:** tu indicativo o un contacto.
+3. **Guest password:** una contraseña distinta a la de admin.
+4. **Advert interval:** 240 minutos. **Flood advert interval:** 12 horas.
+5. **Repeat:** On.
+6. Toca Save.
+7. Toca Sync Clock y después Advert.
+
+Deja los demás ajustes como vienen. Los tiempos de espera (§6.4) se ajustan después.
+
+**Debes ver:** si sales y vuelves a entrar, los valores siguen ahí.
+
+### Paso 6. Pruébalo en la casa
+
+1. Desconecta el USB de la computadora y dale la energía que va a usar cuando lo montes.
+2. Entra otra vez a Remote Management y toca Sync Clock.
+3. Abre Status.
+
+**Debes ver:** la batería y el tiempo encendido. Déjalo así un día antes de subirlo: es más fácil arreglarlo en la mesa que en el techo.
+
+### Paso 7. Móntalo y prueba otra vez
+
+1. Apágalo, móntalo, conecta la antena y por último dale energía.
+2. Entra desde la app, toca Sync Clock y después Advert.
+3. Baja y prueba que puedes entrar desde donde lo vas a administrar.
+4. Envía un mensaje de canal y mantenlo presionado en la app.
+
+**Debes ver:** tu Repeater entre los que retransmitieron el mensaje. En las próximas horas deben salir otros repeaters en Remote Management → Settings → Neighbours. Si no hay ninguno al alcance, la lista se queda vacía.
+
+**Después de una semana:** cuenta los vecinos y ajusta los tiempos de espera con la [calculadora de repetidores](#/calculadora).
 
 ## 2. Qué hace cada rol
 
@@ -43,7 +143,7 @@ La altura y la energía estable valen más que la potencia. Un repeater en un ce
 | Spreading factor | 7 |
 | Coding rate | 5 |
 | Path hash | 2 bytes |
-| Firmware | **v1.18.0** (1.14 como mínimo para rutas de 2 bytes) |
+| Firmware | **v1.19.0** (1.14 como mínimo para rutas de 2 bytes) |
 
 Si el repeater no tiene exactamente la misma configuración de radio que los companions, no se oyen. Es la razón más común detrás de "no veo mi repeater".
 
@@ -51,7 +151,7 @@ Si el repeater no tiene exactamente la misma configuración de radio que los com
 
 ### 4.1 Lo que necesitas
 
-- Un companion BLE configurado para PR (ver `meshcore-companion-pr.md`) y conectado a la app.
+- Un Companion BLE aparte, porque el Repeater no se conecta por Bluetooth. Tiene que estar configurado para PR (ver `meshcore-companion-pr.md`) y conectado a la app.
 - La app MeshCore (de Liam Cottle) en Android o iOS, actualizada.
 - El equipo que va a ser repeater o room server, con la antena conectada antes de encenderlo.
 
@@ -78,10 +178,10 @@ En las dos plataformas, Remote Management hace esperar unos segundos antes de en
 ## 5. Primer arranque (una sola vez)
 
 1. **Instala el firmware** desde una computadora con Chrome o Edge en <https://flasher.meshcore.io/>:
-   - Escoge tu dispositivo, luego Repeater o Room Server, y la versión v1.18.0.
+   - Escoge tu dispositivo, luego Repeater o Room Server, y la versión v1.19.0.
    - Marca *Erase* si es una instalación nueva.
    - Si el instalador te deja escoger la región, escoge USA/Canada (Recommended).
-2. Si el instalador no te dejó escoger el preset, haz la configuración inicial por USB en <https://config.meshcore.io/>. Es una página con formularios, no una consola. Pon el preset USA/Canada, cambia la contraseña de admin, guarda y presiona Send Advert.
+2. Haz la configuración inicial por USB en <https://config.meshcore.io/>. Es una página con formularios, no una consola. No te saltes este paso: con otro radio, el Companion no lo escucha. Pon el preset USA/Canada, cambia la contraseña de admin, guarda y presiona Send Advert.
 3. Desde aquí en adelante todo se hace desde el teléfono.
 
 **La contraseña de admin de fábrica es pública (`password`).** Cámbiala la primera vez que entres, sea por la web o por la app.
@@ -118,7 +218,7 @@ Dentro de Remote Management, en Settings:
 | TX power | 22 dBm (el máximo normal de un SX1262) | Si usas un amplificador, ver §10 |
 | Advert interval (local, zero-hop) | 240 min (4 h) | |
 | Flood advert interval | 12 h | Más seguido gasta tiempo de aire en toda la isla |
-| Path hash size | 2 bytes | Si tu versión de la app lo muestra |
+| Path hash size | 2 bytes | Si no sale en la app, usa el comando `set path.hash.mode 1` en Command Line |
 | Repeat | On | Es su trabajo |
 
 **Precisión de la posición:** los mapas dibujan las rutas y los vecinos con la posición de cada repeater. MeshCore no tiene una barra de precisión: la precisión depende de cuántos decimales escribas. En Puerto Rico:
@@ -140,6 +240,8 @@ Al terminar:
 
 ### 6.4 Tiempos de espera según la función y los vecinos
 
+**Si el Repeater es nuevo, sáltate esta sección.** Funciona con los valores de fábrica. Vuelve después de una semana, cuando sepas qué vecinos oye.
+
 Antes de retransmitir, cada repeater espera un tiempo al azar para no chocar con sus vecinos. Mientras más vecinos oye, más espacio necesita. Son tres ajustes: `txdelay` (mensajes de canal), `direct.txdelay` (mensajes directos) y `rxdelay` (espera antes de atender lo recibido, para dar prioridad a las señales fuertes). En la app pueden salir como TX delay, Direct TX delay y RX delay.
 
 La forma más fácil es la [calculadora de repetidores](#/calculadora): pegas la lista de vecinos y te da los valores, los comandos y una prueba para comparar antes y después. Usa estas mismas tablas.
@@ -152,7 +254,7 @@ Primero, escoge según para qué sirve el repeater:
 | Enlace entre repeaters | Cerro Punta, Monte Jayuya, Maravilla, picos de El Yunque | Tabla de abajo | Tabla de abajo | Tabla de abajo |
 | Las dos cosas | Torres en lomas, edificios altos en Hato Rey o Condado | Tabla de abajo | Tabla de abajo | 0 |
 
-Para enlace y para las dos cosas, los valores dependen de cuántos vecinos cuentan. Cuentan los vecinos directos con SNR mayor de 0 dB que se escucharon en los últimos 14 días (Remote Management → Neighbours).
+Para enlace y para las dos cosas, los valores dependen de cuántos vecinos cuentan. Cuentan los vecinos directos con SNR mayor de 0 dB que se escucharon en los últimos 14 días (Remote Management → Settings → Neighbours).
 
 | Vecinos que cuentan | txdelay | direct.txdelay | rxdelay (solo enlace) |
 |---|---|---|---|
@@ -173,12 +275,57 @@ Para enlace y para las dos cosas, los valores dependen de cuántos vecinos cuent
 - Para cobertura local, `rxdelay 0` deja que el repeater atienda enseguida los mensajes débiles que quizá solo él escucha. Si oye 4 repeaters o más, mide la entrega de canal antes de subir `txdelay`.
 - En un repeater temporal (trípode en un evento o una emergencia), escoge la función que va a cumplir y recalcula cuando ya esté puesto.
 - Cambia un ajuste a la vez y comprueba si llegan más mensajes. La calculadora trae una prueba de campo para eso.
-- Si el firmware tiene el ajuste automático (autotune) activado, déjalo así. Poner un valor a mano lo apaga.
 - Revisa Neighbours después de una semana y recalcula si oye más o menos vecinos de lo esperado.
 
 ### 6.5 Regiones (opcional)
 
 Desde la app puedes descubrir y administrar las regiones del repeater en Remote Management → Settings → Manage Regions. Úsalo solo cuando la comunidad acuerde nombres de región para la isla. Mientras tanto, déjalo como viene.
+
+### 6.6 Comandos CLI (opcional)
+
+Con estos comandos configuras el Repeater sin buscar cada menú. Escríbelos **uno a la vez** en uno de estos sitios:
+
+- **Por USB:** la consola (*Console*) de <https://flasher.meshcore.io/>. Úsala la primera vez.
+- **A distancia:** Remote Management → Command Line, en la app.
+
+**Configuración para PR.** Cambia lo que está entre `< >` y no escribas esos símbolos:
+
+```text
+set radio 910.525,62.5,7,5
+set tx 22
+password <contraseña de admin>
+set guest.password <contraseña de guest>
+set name PR-<PUEBLO>-<SITIO>
+set lat 18.22
+set lon -66.59
+set owner.info <tu indicativo>
+set path.hash.mode 1
+set advert.interval 240
+set flood.advert.interval 12
+set repeat on
+reboot
+```
+
+- **Ten cuidado con `set radio` a distancia.** Si te equivocas en un número, pierdes contacto con el Repeater y tienes que arreglarlo por USB.
+- **`set tx 22`** es para un nodo sin amplificador. Si el tuyo tiene uno, por dentro o por fuera, busca el valor en su manual y mira §10.
+- **`set lat` y `set lon`:** pon las coordenadas de tu sitio. Si es tu casa, usa 2 decimales.
+- **`password`** repite la contraseña en la respuesta. No compartas capturas de esa pantalla.
+- **`reboot`** no contesta. Es normal.
+
+**Después de reiniciar:**
+
+| Comando | Qué hace |
+|---|---|
+| `ver` | Enseña la versión del firmware |
+| `get radio` | Enseña el radio. Debe decir 910.525, 62.5, 7 y 5 |
+| `get name` | Enseña el nombre |
+| `get path.hash.mode` | Debe decir `1`, que son 2 bytes |
+| `clock` | Enseña la hora en UTC, 4 horas más que en PR |
+| `clock sync` | Pone la hora de tu Companion. Úsalo desde la app; por USB, usa `time` (§9) |
+| `advert` | Anuncia el Repeater en toda la malla |
+| `neighbors` | Enseña hasta 8 vecinos |
+
+Los comandos para los tiempos de espera te los da la [calculadora de repetidores](#/calculadora). La lista completa está en la [referencia oficial](https://docs.meshcore.io/cli_commands).
 
 ## 7. Configurar un Room Server desde la app (Android e iOS)
 
@@ -224,7 +371,7 @@ Desde tu companion, con el equipo ya instalado en su sitio:
 | Aparece en los contactos | Contacts | Sale con ícono de torre (repeater) o de room |
 | Entrada remota | El contacto → Remote Management | Entras con la contraseña de admin |
 | Estado | Remote Management → Status | Ves batería, tiempo encendido, paquetes y errores |
-| Vecinos | Remote Management → Neighbours | Ves otros repeaters que oye, con su barra de señal |
+| Vecinos | Remote Management → Settings → Neighbours | Ves otros repeaters que oye, con su barra de señal |
 | Ruta | El contacto → Path trace | El repeater aparece en la ruta |
 | Mensajes del canal | Mantén presionado un mensaje del canal | Muestra qué repeaters lo retransmitieron |
 
@@ -233,6 +380,9 @@ Desde tu companion, con el equipo ya instalado en su sitio:
 | Síntoma | Causa probable | Qué hacer |
 |---|---|---|
 | No aparece en Contacts | Radio distinta a la del companion | Confirma el preset USA/Canada en los dos |
+| No aparece en Contacts | No ha enviado su advert | Con los dos encendidos cerca, escribe `advert` en la consola USB |
+| No aparece en Contacts | El Repeater tiene la hora incorrecta | Corrígela con el comando `time` por USB, con los segundos de [epochconverter.com](https://www.epochconverter.com) (por ejemplo `time 1796600000`) |
+| No sale por Bluetooth | Es normal: un Repeater no usa Bluetooth | Conecta el teléfono a tu Companion y entra por Remote Management |
 | No te deja entrar | Contraseña equivocada o estás fuera de alcance | Acércate y revisa la contraseña |
 | Hora incorrecta después de reiniciar | El equipo no tiene reloj con batería | Settings → Sync Clock |
 | Se desconecta mientras lo administras (iOS) | iOS pausa el Bluetooth en segundo plano | Deja la app abierta |
@@ -247,7 +397,7 @@ Desde tu companion, con el equipo ya instalado en su sitio:
 | Montaña sin electricidad | nRF52 con panel solar y batería LiFePO4 o 18650 (3000 mAh o más cada una), caja IP65 o mejor, panel mirando al sur |
 | Techo con electricidad | Batería de respaldo; en un huracán la luz se va por días |
 | Torre comercial | Permiso del dueño, protección contra rayos, equipo identificado |
-| Temporal | Trípode o mástil telescópico, batería grande, perfil "Temporal" |
+| Temporal | Trípode o mástil telescópico, batería grande |
 
 **FCC (902–928 MHz, §15.247):** el máximo es 30 dBm conducidos y 36 dBm EIRP. Con 22 dBm y antenas de 3 a 8 dBi quedas muy por debajo. Si usas un amplificador externo, suma también la ganancia de la antena.
 
@@ -255,13 +405,13 @@ Desde tu companion, con el equipo ya instalado en su sitio:
 
 ## 11. Checklist
 
-- [ ] Firmware v1.18.0
+- [ ] Firmware v1.19.0
 - [ ] Contraseña de admin cambiada; guest password puesta
 - [ ] Preset USA/Canada (Recommended) en el repeater y en tu companion
 - [ ] Path hash en 2 bytes
 - [ ] Nombre `PR-<PUEBLO>-<SITIO>`, coordenadas y owner info
 - [ ] Advert cada 4 h y flood advert cada 12 h
-- [ ] Tiempos de espera según la ubicación (o autotune activado)
+- [ ] Después de una semana: tiempos de espera según la función y los vecinos (§6.4)
 - [ ] Sync Clock y Advert hechos
 - [ ] Room Server: Repeat en Off y Read-only decidido
 - [ ] Probado desde el companion: Login, Status, Neighbours y Path trace
@@ -270,7 +420,7 @@ Desde tu companion, con el equipo ya instalado en su sitio:
 
 ## 12. Fuentes
 
-- [MeshCore: versiones publicadas (v1.18.0, 15 de octubre de 2026)](https://github.com/meshcore-dev/MeshCore/releases)
+- [MeshCore: versiones publicadas (v1.19.0, 3 de diciembre de 2026)](https://github.com/meshcore-dev/MeshCore/releases)
 - [MeshCore: preguntas frecuentes (Room Server, administración remota)](https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md)
 - [MeshCore: referencia de comandos (contraseñas por defecto)](https://docs.meshcore.io/cli_commands)
 - [Gulf Coast Mesh: instalación de un repeater (pasos en la app)](https://dev-lameshsite.vercel.app/docs/meshcore-repeater-setup)

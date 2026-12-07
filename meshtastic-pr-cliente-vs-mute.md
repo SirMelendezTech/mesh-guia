@@ -20,6 +20,82 @@ Para nodos portátiles: en la mano, en la mochila o en el carro.
 
 Si tu nodo no es el único puente entre otros nodos y la malla, no necesita retransmitir. MUTE ahorra tiempo de aire y batería; CLIENT ayuda a cubrir los huecos.
 
+## Tu primer nodo, paso a paso
+
+Si es tu primer nodo, sigue estos pasos en orden. El resto de la guía es para consultar.
+
+**Necesitas:** un nodo compatible con Meshtastic, su antena, un teléfono con la app Meshtastic, un cable USB que pase datos y una computadora con Chrome o Edge.
+
+### Paso 1. Conecta la antena
+
+Conecta la antena **antes** de encender el nodo o conectarlo por USB. Transmitir sin antena puede dañar el radio.
+
+**Debes ver:** la antena firme en su sitio. Si tu nodo la trae por dentro, sigue al paso 2.
+
+### Paso 2. Instala el firmware
+
+1. Conecta el nodo a la computadora por USB.
+2. Abre <https://flasher.meshtastic.org/>, escoge tu nodo y la versión estable 2.7.26.
+3. Sigue las instrucciones de la página. Cambian según el nodo.
+
+**Debes ver:** el nodo se reinicia y, si tiene pantalla, sale el logo de Meshtastic.
+
+**Si la computadora no encuentra el nodo:** prueba otro cable. Muchos cables USB solo cargan.
+
+### Paso 3. Conéctalo al teléfono
+
+1. Enciende el Bluetooth y abre la app Meshtastic. Acepta los permisos que pide.
+2. En la pestaña de conexión, escoge tu nodo. Hazlo desde la app, no desde los ajustes de Bluetooth del teléfono.
+3. Escribe el PIN que sale en la pantalla del nodo. Si no tiene pantalla, prueba `123456`.
+
+**Debes ver:** tu nodo como conectado en la app.
+
+### Paso 4. Pon la región y el preset
+
+Sin región, el nodo no transmite. Con otro preset, la malla no te escucha.
+
+1. Ve a Settings → LoRa (en algunas versiones, Settings → Radio Configuration → LoRa).
+2. Region: `US` (en iPhone sale United States).
+3. Modem Preset: `LONG_FAST` (sale como Long Fast).
+4. Hop Limit o Number of Hops: 3.
+5. OK to MQTT: encendido. Así puedes salir en los mapas de la comunidad.
+6. Toca Save. El nodo se puede reiniciar; espera a que se conecte otra vez.
+
+**Debes ver:** los mismos valores cuando vuelves a entrar a LoRa.
+
+### Paso 5. Ponle nombre
+
+1. En Settings, entra a User.
+2. Long Name: un nombre que te identifique. Short Name: hasta 4 letras o números.
+3. Toca Save.
+
+**Debes ver:** tu nombre en la lista de nodos.
+
+### Paso 6. Deja el rol y protege tu posición
+
+1. **Rol:** déjalo en `Client`, el de fábrica. Más adelante, mira en §4 si te conviene `Client Mute`.
+2. **Posición:** abre el canal primario. En Android está en Settings → Channels; en iPhone, en Settings → Radio Configuration → Channels.
+3. Escoge en la barra 1.5 km (4787 ft) y toca Save. Así el mapa no enseña tu calle.
+
+**Debes ver:** 1.5 km en la precisión del canal primario.
+
+### Paso 7. Envía tu primer mensaje
+
+1. Sal afuera o párate en una ventana. El concreto bloquea mucho la señal.
+2. Abre Messages y escoge el canal primario (LongFast).
+3. Escribe un saludo, por ejemplo "Prueba desde Caguas", y envíalo una sola vez.
+
+**Debes ver:** la app confirma que otro nodo escuchó el mensaje.
+
+**Si nadie lo escucha:**
+
+- Confirma la región `US` y el preset `LONG_FAST`.
+- Busca un sitio más alto o más abierto.
+- Espera. La lista de nodos puede tardar varias horas en llenarse.
+- Pide ayuda en el [Discord de la comunidad](https://discord.gg/3v6rRhNRpD).
+
+**Ya estás en la malla.** Ajusta después los intervalos (§6). MQTT (§7) es opcional.
+
 ## 2. Qué hace cada rol
 
 | | CLIENT | CLIENT_MUTE |
@@ -125,9 +201,12 @@ Valores para nodos móviles, tomados de las recomendaciones de PRMSH (https://me
 | Telemetry | Device Metrics | 1 hora | 1 hora |
 | Telemetry | Environment Metrics | 1 hora | 1 hora |
 | Neighbor Info | Enabled y Transmit Over LoRa | Encendidos, cada 4 horas | Encendidos, cada 4 horas |
+| Channels | Precisión de la posición en el canal primario | 1.5 km (4787 ft) o menos precisa | Igual |
 | MQTT | Map Report Interval | 1 hora | 1 hora |
 
 **Hop limit:** `3` por defecto. Solo en el borde de la malla puedes subirlo hasta `5`, y nunca más de 5.
+
+**Neighbor Info:** en el canal público, con el nombre y la clave de fábrica, el firmware no envía los vecinos por radio aunque Transmit Over LoRa esté encendido ([documentación oficial](https://meshtastic.org/docs/configuration/module/neighbor-info/)). Los vecinos solo llegan a la app conectada y a MQTT, si tu nodo lo usa.
 
 Firmware recomendado: 2.7.26 estable (`v2.7.26.54e0d8d`). El mínimo absoluto es 2.6.11, que corrige la CVE-2025-52464 (llaves X25519 duplicadas). Puedes actualizar desde la misma app en los equipos compatibles, o con `flasher.meshtastic.org`.
 
@@ -271,7 +350,7 @@ Proxy to Client gasta datos y batería del celular, y la app tiene que estar abi
 
 1. Abre `malla.prmsh.com` o `meshview.prmsh.com`.
 2. Busca tu nodo por short name, long name o ID (`!xxxxxxxx`).
-3. Puede tardar hasta el próximo Node Info o Map Report: hasta 1 hora con los valores de esta guía.
+3. Puede tardar hasta el próximo Node Info (3 horas) o, si usas la forma B, hasta el próximo Map Report (1 hora).
 4. Si no sales, revisa en este orden:
    - OK to MQTT encendido.
    - Root Topic exactamente `msh/US/PR`.
