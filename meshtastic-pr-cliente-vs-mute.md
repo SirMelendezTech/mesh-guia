@@ -66,8 +66,9 @@ Sin región, el nodo no transmite. Con otro preset, la malla no te escucha.
 ### Paso 5. Ponle nombre
 
 1. En Settings, entra a User.
-2. Long Name: un nombre que te identifique. Short Name: hasta 4 letras o números.
-3. Toca Save.
+2. **Long Name:** un nombre que te identifique, como `Coquí Nocturno` o `Mofongo Móvil`.
+3. **Short Name:** hasta 4 letras o números sin acentos, como `COQI` o `MOFO`. También puede ser un solo emoji sencillo, como 🐸.
+4. Toca Save.
 
 **Debes ver:** tu nombre en la lista de nodos.
 

@@ -211,7 +211,7 @@ Dentro de Remote Management, en Settings:
 |---|---|---|
 | Name | `PR-<PUEBLO>-<SITIO>` (por ejemplo `PR-SJU-Hatorey` o `PR-JAY-CerroPunta`) | Así es más fácil leer rutas y mapas |
 | Latitude / Longitude | Las coordenadas exactas del sitio | Si está en tu casa, redondea a 2 decimales (ver abajo) |
-| Owner info | Tu indicativo y un contacto (por ejemplo `WP4TZV`) | Para que te encuentren si hay un problema |
+| Owner info | Tu indicativo o un contacto (por ejemplo `@CoquiDelCerro en Discord`) | Para que te encuentren si hay un problema |
 | Admin password | Una contraseña fuerte que no uses en otro sitio | Nunca dejes la de fábrica |
 | Guest password | Una contraseña que compartas con la comunidad | Con guest solo se ven estadísticas |
 | Radio / Preset | USA/Canada (Recommended) | El equipo se reinicia al aplicarlo |
@@ -341,7 +341,7 @@ Los comandos para los tiempos de espera te los da la [calculadora de repetidores
 | Owner info | El contacto de quien lo administra | |
 | Admin password | Fuerte, que no uses en otro sitio | |
 | Guest password | La clave del grupo | Nunca la dejes vacía (ver abajo) |
-| Read-only | Off: el grupo lee y escribe. On: funciona como boletín y todos solo leen | |
+| Read-only | Off: solo entra quien tiene la contraseña, y puede escribir. On: además, cualquiera sin la contraseña puede entrar a leer | Para un boletín, ponlo en On y no compartas la guest password |
 | Repeat | Off | Usa un repeater aparte |
 | Radio / Preset | USA/Canada (Recommended) | |
 
@@ -361,6 +361,42 @@ Los comandos para los tiempos de espera te los da la [calculadora de repetidores
 - Boletín durante huracanes: refugios, agua, estado de las carreteras.
 - Eventos: carreras, triatlones, actividades de la comunidad.
 - Coordinación entre quienes mantienen repeaters.
+
+### 7.4 Comandos CLI para un Room Server (opcional)
+
+Escríbelos **uno a la vez** en los mismos sitios que los del Repeater (§6.6). Los avisos sobre `set radio`, `set tx` y `password` también aplican aquí. Cambia lo que está entre `< >` y no escribas esos símbolos:
+
+```text
+set radio 910.525,62.5,7,5
+set tx 22
+password <contraseña de admin>
+set guest.password <contraseña del grupo>
+set allow.read.only off
+set repeat off
+set name PR-<GRUPO>-Room
+set lat 18.22
+set lon -66.59
+set owner.info <contacto de quien lo administra>
+set path.hash.mode 1
+set advert.interval 240
+set flood.advert.interval 12
+reboot
+```
+
+- **`set guest.password`:** quien tenga esta contraseña puede leer y escribir. Nunca la dejes vacía ni uses `hello`, la que sale en la documentación.
+- **Para un boletín:** usa `set allow.read.only on` y no compartas la guest password. Cualquiera puede leer, y solo escribe quien tenga una contraseña.
+
+**Después de reiniciar:**
+
+| Comando | Qué hace |
+|---|---|
+| `ver` | Enseña la versión del firmware |
+| `get radio` | Enseña el radio. Debe decir 910.525, 62.5, 7 y 5 |
+| `get repeat` | Debe decir `off` |
+| `get allow.read.only` | `off` para un grupo, `on` para un boletín |
+| `clock sync` | Pone la hora de tu Companion. Úsalo desde la app; por USB, usa `time` (§9) |
+| `advert` | Anuncia el Room Server en toda la malla |
+| `room.post <mensaje>` | Publica un mensaje a nombre del Room Server, por ejemplo `room.post Refugio abierto en la escuela` |
 
 ## 8. Verificación
 

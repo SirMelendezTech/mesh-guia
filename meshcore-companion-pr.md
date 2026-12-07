@@ -54,7 +54,7 @@ Hardware:
 
 1. **Instala el firmware** desde <https://flasher.meshcore.io/>: escoge tu dispositivo, luego Companion (BLE, USB o WiFi) y 915 MHz. La primera vez usa *Erase*.
 2. **Conéctate** desde la app (BLE) o desde la web app (USB o WiFi).
-3. **Ponle nombre al nodo**, algo que te identifique, como `WP4T-T1000` o `Pedro📟`. El nombre viaja en los adverts.
+3. **Ponle nombre al nodo**, algo que te identifique, como `Coquí-Nocturno🐸` o `MofongoMóvil📟`. El nombre viaja en los adverts.
 4. **Radio:** Settings → Radio → preset USA/Canada (Recommended). Confirma que diga 910.525 / 62.5 / SF7 / CR5.
 5. **Path hash:** Settings → Default Path Hash Size = 2 Bytes. Después cierra la app y vuelve a abrirla.
 6. **TX power:** el máximo del radio, a menos que necesites estirar la batería (§7).
