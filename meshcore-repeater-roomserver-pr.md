@@ -281,6 +281,52 @@ Para enlace y para las dos cosas, los valores dependen de cuántos vecinos cuent
 
 Desde la app puedes descubrir y administrar las regiones del repeater en Remote Management → Settings → Manage Regions. Úsalo solo cuando la comunidad acuerde nombres de región para la isla. Mientras tanto, déjalo como viene.
 
+### 6.6 Comandos CLI (opcional)
+
+Con estos comandos configuras el Repeater sin buscar cada menú. Escríbelos **uno a la vez** en uno de estos sitios:
+
+- **Por USB:** la consola (*Console*) de <https://flasher.meshcore.io/>. Úsala la primera vez.
+- **A distancia:** Remote Management → Command Line, en la app.
+
+**Configuración para PR.** Cambia lo que está entre `< >` y no escribas esos símbolos:
+
+```text
+set radio 910.525,62.5,7,5
+set tx 22
+password <contraseña de admin>
+set guest.password <contraseña de guest>
+set name PR-<PUEBLO>-<SITIO>
+set lat 18.22
+set lon -66.59
+set owner.info <tu indicativo>
+set path.hash.mode 1
+set advert.interval 240
+set flood.advert.interval 12
+set repeat on
+reboot
+```
+
+- **Ten cuidado con `set radio` a distancia.** Si te equivocas en un número, pierdes contacto con el Repeater y tienes que arreglarlo por USB.
+- **`set tx 22`** es para un nodo sin amplificador. Si el tuyo tiene uno, por dentro o por fuera, busca el valor en su manual y mira §10.
+- **`set lat` y `set lon`:** pon las coordenadas de tu sitio. Si es tu casa, usa 2 decimales.
+- **`password`** repite la contraseña en la respuesta. No compartas capturas de esa pantalla.
+- **`reboot`** no contesta. Es normal.
+
+**Después de reiniciar:**
+
+| Comando | Qué hace |
+|---|---|
+| `ver` | Enseña la versión del firmware |
+| `get radio` | Enseña el radio. Debe decir 910.525, 62.5, 7 y 5 |
+| `get name` | Enseña el nombre |
+| `get path.hash.mode` | Debe decir `1`, que son 2 bytes |
+| `clock` | Enseña la hora en UTC, 4 horas más que en PR |
+| `clock sync` | Pone la hora de tu Companion. Úsalo desde la app; por USB, usa `time` (§9) |
+| `advert` | Anuncia el Repeater en toda la malla |
+| `neighbors` | Enseña hasta 8 vecinos |
+
+Los comandos para los tiempos de espera te los da la [calculadora de repetidores](#/calculadora). La lista completa está en la [referencia oficial](https://docs.meshcore.io/cli_commands).
+
 ## 7. Configurar un Room Server desde la app (Android e iOS)
 
 ### 7.1 Administración
