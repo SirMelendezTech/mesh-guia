@@ -7,6 +7,71 @@ Para tu nodo base personal: en el techo, en el ático o en una torre casera.
 - Firmware estable: **2.7.26**
 - Última revisión: noviembre 2026
 
+## Tu primer nodo base, paso a paso
+
+CLIENT_BASE es el rol para un nodo fijo en tu techo. Ayuda a que tus otros nodos, los que cargas o tienes dentro de la casa, lleguen a la malla.
+
+**Antes de empezar:** necesitas un portátil que ya funcione. Si es tu primer nodo, empieza por [Tu primer nodo, paso a paso](meshtastic-pr-cliente-vs-mute.md#tu-primer-nodo-paso-a-paso). Si solo vas a tener un nodo, déjalo en CLIENT.
+
+### Paso 1. Prepáralo en la mesa
+
+1. Conecta la antena **antes** de darle energía. Transmitir sin antena puede dañar el radio.
+2. Con el nodo base, haz los pasos 2 al 5 de la [guía de portátiles](meshtastic-pr-cliente-vs-mute.md#tu-primer-nodo-paso-a-paso): firmware, Bluetooth, región y nombre.
+
+**Debes ver:** el BASE conectado en la app, con región `US` y preset `LONG_FAST`.
+
+### Paso 2. Cambia el rol
+
+1. Conectado al BASE, ve a Settings → Radio Configuration → Device.
+2. Pon Role (en iPhone, Device Role) en `Client Base` y toca Save.
+
+**Debes ver:** `Client Base` cuando se reinicia y vuelves a entrar.
+
+### Paso 3. Pon la posición sin enseñar tu casa
+
+1. **Primero la privacidad:** abre el canal primario, escoge en la barra 1.5 km (4787 ft) y toca Save. En Android está en Settings → Channels; en iPhone, en Settings → Radio Configuration → Channels.
+2. Ve a Settings → Radio Configuration → Position.
+3. Enciende Fixed Position, pon las coordenadas y apaga Smart Position. Toca Save.
+
+**Debes ver:** 1.5 km en el canal primario y Fixed Position encendido.
+
+### Paso 4. Marca tus nodos como favoritos
+
+Sin favoritos, CLIENT_BASE funciona igual que CLIENT.
+
+1. **Conectado al BASE**, abre la pestaña Nodes.
+2. Toca tu portátil y márcalo con la estrella. Repite con cada nodo tuyo.
+
+**Debes ver:** la estrella en tus nodos. Si no salen en la lista, enciéndelos cerca y espera.
+
+### Paso 5. Autoriza tu portátil para administrarlo
+
+Así puedes cambiarle ajustes sin subir al techo. Los pasos están en §8.6 y §8.7:
+
+1. Conéctate al portátil y copia su Public Key.
+2. Conéctate al BASE y pégala en Admin Key. Toca Save.
+
+**Debes ver:** la llave de tu portátil en el BASE.
+
+### Paso 6. Pruébalo antes de subirlo
+
+1. Dale la energía que va a usar en el techo.
+2. Conecta la app a tu portátil y entra al BASE a distancia (§8.8).
+3. Cambia algo sencillo, como el intervalo de telemetría, y toca Save.
+4. Déjalo encendido un día.
+
+**Debes ver:** el cambio aplicado y el BASE encendido al otro día.
+
+### Paso 7. Móntalo y prueba otra vez
+
+1. Apágalo, móntalo, conecta la antena y por último dale energía.
+2. Desde tu portátil, dentro de la casa, entra otra vez al BASE a distancia.
+3. Haz un traceroute a un nodo lejano.
+
+**Debes ver:** el BASE como primer salto. Si el portátil llega directo a otro nodo, puede salir otra ruta.
+
+Después, ajusta los intervalos (§6). MQTT (§10) es opcional.
+
 ## 1. Primero, los favoritos
 
 En CLIENT_BASE, los favoritos son los que definen cómo se comporta el rol.
@@ -127,6 +192,8 @@ Valores para nodos fijos, tomados de las recomendaciones de PRMSH (https://mesht
 | Power | Power Saving | Apagado (el base tiene que estar siempre despierto) |
 
 **Hop limit:** `3` por defecto, y nunca más de 5.
+
+**Neighbor Info:** en el canal público, con el nombre y la clave de fábrica, el firmware no envía los vecinos por radio aunque Transmit Over LoRa esté encendido ([documentación oficial](https://meshtastic.org/docs/configuration/module/neighbor-info/)). Los vecinos solo llegan a la app conectada y a MQTT, si tu nodo lo usa.
 
 **Precisión de la posición:** tu BASE está en tu casa. Con 1.5 km (4787 ft), el mapa enseña el sector del pueblo, pero no tu calle, y los traceroutes se dibujan bastante cerca de donde van. No uses la posición exacta en el canal primario: con uplink a MQTT, tu dirección queda en internet. La exacta, solo en un canal privado del grupo.
 

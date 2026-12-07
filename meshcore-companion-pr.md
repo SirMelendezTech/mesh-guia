@@ -4,8 +4,8 @@ Para nodos portátiles: en la mano, en la mochila o en el carro.
 
 - Autor: WP4TZV
 - Malla: Puerto Rico, región US (902–928 MHz)
-- Firmware estable: **v1.18.0**
-- Última revisión: noviembre 2026
+- Firmware estable: **v1.19.0**
+- Última revisión: diciembre 2026
 
 ## 1. Resumen rápido
 
@@ -16,7 +16,7 @@ Para nodos portátiles: en la mano, en la mochila o en el carro.
 | Bandwidth | 62.5 kHz | Preset "narrow", adoptado a finales de 2025 |
 | Spreading factor | 7 | |
 | Coding rate | 5 (4/5) | |
-| Path hash size | 2 bytes | App → Settings → Experimental → Default Path Hash Size |
+| Path hash size | 2 bytes | App → Settings → Default Path Hash Size |
 | TX power | El máximo del radio (22 dBm en un SX1262) | Para ahorrar batería, ver §7 |
 | Firmware | Companion (BLE, USB o WiFi) | Un portable nunca lleva firmware Repeater |
 
@@ -56,7 +56,7 @@ Hardware:
 2. **Conéctate** desde la app (BLE) o desde la web app (USB o WiFi).
 3. **Ponle nombre al nodo**, algo que te identifique, como `WP4TZV-T1000` o `SirPedro📟`. El nombre viaja en los adverts.
 4. **Radio:** Settings → Radio → preset USA/Canada (Recommended). Confirma que diga 910.525 / 62.5 / SF7 / CR5.
-5. **Path hash:** Settings → Experimental Settings → Default Path Hash Size = 2 Bytes. Después cierra la app y vuelve a abrirla.
+5. **Path hash:** Settings → Default Path Hash Size = 2 Bytes. Después cierra la app y vuelve a abrirla.
 6. **TX power:** el máximo del radio, a menos que necesites estirar la batería (§7).
 7. **Ubicación:**
    - Portable con GPS: compártela solo si quieres salir en los mapas. Puedes dejarla apagada y compartirla a mano cuando haga falta.
