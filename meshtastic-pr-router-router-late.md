@@ -5,7 +5,7 @@ Para nodos de infraestructura, y para decidir cuándo un CLIENT puede pasar a se
 - Autor: WP4TZV
 - Malla: Puerto Rico, región US (902–928 MHz)
 - Firmware estable: **2.7.26**
-- Última revisión: noviembre 2026
+- Última revisión: diciembre 2026
 
 **Si es tu primer nodo, no empieces aquí.** Empieza por [Tu primer nodo, paso a paso](meshtastic-pr-cliente-vs-mute.md#tu-primer-nodo-paso-a-paso). Para el techo de tu casa, usa [CLIENT_BASE](meshtastic-pr-client-base.md#tu-primer-nodo-base-paso-a-paso).
 

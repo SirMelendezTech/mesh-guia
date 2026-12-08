@@ -42,11 +42,12 @@ Para nodos portátiles: en la mano, en la mochila o en el carro.
 - Autor: WP4TZV
 - Malla: Puerto Rico, región US (902–928 MHz)
 - Firmware estable: **v1.19.0**
-- Última revisión: noviembre 2026
+- Última revisión: diciembre 2026
 ```
 
 - El `#` es el título. La página le quita "Meshtastic —" o "MeshCore —" del principio.
 - `Firmware estable: **…**` sale en la portada y arriba de cada guía. Déjalo en negritas.
+- `Última revisión:` lleva el mes y el año del último cambio. Actualízala cada vez que cambies el contenido de la guía.
 - Cada `##` es una sección del índice. Su enlace sale del texto del título: si cambias un título, se rompen los enlaces que la gente ya compartió. Cámbialo solo si hace falta.
 - Para enlazar otra guía, usa su archivo: `[Companion](meshcore-companion-pr.md)` o `meshcore-companion-pr.md#seccion`. Para la calculadora: `[calculadora de repetidores](#/calculadora)`.
 - Las listas con `- [ ]` se pueden marcar en la página. Lo marcado se guarda en el teléfono de cada persona.
