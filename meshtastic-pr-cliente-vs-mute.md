@@ -5,7 +5,7 @@ Para nodos portátiles: en la mano, en la mochila o en el carro.
 - Autor: WP4TZV
 - Malla: Puerto Rico, región US (902–928 MHz)
 - Firmware estable: **2.7.26**
-- Última revisión: noviembre 2026
+- Última revisión: diciembre 2026
 
 ## 1. Resumen rápido
 
@@ -219,11 +219,12 @@ Firmware recomendado: 2.7.26 estable (`v2.7.26.54e0d8d`). El mínimo absoluto es
    - Device → Role → `Client` o `Client Mute`. Node Info Broadcast → 3 horas (10800 s). Toca Save.
    - LoRa → revisa Region = US, Modem Preset, Hop Limit = 3, TX Power y OK to MQTT. Toca Save.
    - Position → activa Smart Position y ajusta Minimum Distance, Minimum Interval, Broadcast Interval, GPS Update Interval y Position Flags según la tabla. Deja Fixed Position apagado. Toca Save.
-4. En Module Configuration:
+4. En Settings → Channels, toca el canal primario y escoge en la barra 1.5 km (4787 ft). Así el mapa no enseña tu calle. Toca Save.
+5. En Module Configuration:
    - Telemetry → Device y Environment cada 1 hora. Toca Save.
    - Neighbor Info → Enabled y Transmit Over LoRa encendidos, cada 4 horas. Toca Save.
    - MQTT → ver la sección 7.
-5. El nodo se reinicia al guardar. Espera a que se vuelva a conectar y confirma el rol en Settings → Radio Configuration → Device.
+6. El nodo se reinicia al guardar. Espera a que se vuelva a conectar y confirma el rol en Settings → Radio Configuration → Device.
 
 ### 6.3 iOS, iPadOS y macOS
 
@@ -233,6 +234,7 @@ Firmware recomendado: 2.7.26 estable (`v2.7.26.54e0d8d`). El mínimo absoluto es
    - Device → Device Role → `Client` o `Client Mute`. Node Info Broadcast Interval → *Three Hours*. Toca Save.
    - LoRa → Region = United States, Modem Preset, Number of Hops = 3, Transmit Power y OK to MQTT. Toca Save.
    - Position → activa Smart Position y ajusta Minimum Distance, Minimum Interval, Broadcast Interval, GPS Update Interval y Position Flags según la tabla. Fixed Position apagado. Toca Save.
+   - Channels → toca el canal primario y escoge en la barra 1.5 km (4787 ft). Así el mapa no enseña tu calle. Toca Save.
 4. En Module Configuration:
    - Telemetry → Device y Environment cada 1 hora. Toca Save.
    - Neighbor Info → Enabled y Transmit Over LoRa encendidos, cada 4 horas. Toca Save.

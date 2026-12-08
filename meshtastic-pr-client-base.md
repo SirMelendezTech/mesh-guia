@@ -5,7 +5,7 @@ Para tu nodo base personal: en el techo, en el ático o en una torre casera.
 - Autor: WP4TZV
 - Malla: Puerto Rico, región US (902–928 MHz)
 - Firmware estable: **2.7.26**
-- Última revisión: noviembre 2026
+- Última revisión: diciembre 2026
 
 ## Tu primer nodo base, paso a paso
 

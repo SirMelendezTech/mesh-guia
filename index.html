@@ -150,6 +150,7 @@
     font-weight: 800; letter-spacing: -.01em;
   }
   .intro p { margin: 0; color: var(--muted); font-size: 1.06rem; }
+  .intro .start { margin-top: 12px; color: var(--ink); }
 
   .picker {
     display: grid;
@@ -894,6 +895,10 @@ function showHome() {
   let html = `<section class="intro">
       <h1>¿Qué nodo vas a configurar?</h1>
       <p>Guías para la malla de Puerto Rico (US 902–928 MHz). Escoge dónde va a estar el nodo y qué firmware usa.</p>
+      <p class="start"><strong>¿Es tu primer nodo?</strong> Empieza con un portátil, paso a paso:
+        <a href="${href("meshtastic-pr-cliente-vs-mute.md", "tu-primer-nodo-paso-a-paso")}">Meshtastic</a> o
+        <a href="${href("meshcore-companion-pr.md", "tu-primer-companion-paso-a-paso")}">MeshCore</a>.
+        No se hablan entre sí: escoge el que usa la gente con quien quieres hablar.</p>
     </section>
     <div class="picker">
       <div class="picker-head blank" aria-hidden="true"></div>

@@ -24,6 +24,14 @@ _Avoid_: configuración LoRa, parámetros de radio
 Un conjunto de valores de radio con nombre, como `LONG_FAST` o USA/Canada (Recommended).
 _Avoid_: modo, perfil
 
+**Path hash**:
+El identificador corto de cada Repeater dentro de la ruta de un mensaje de MeshCore. Puede ser de 1, 2 o 3 bytes; en la isla es de 2.
+_Avoid_: hash de ruta, ID del repeater
+
+**Valores de fábrica**:
+Los ajustes que trae un nodo con el firmware recién instalado, antes de cambiarle nada.
+_Avoid_: valores por defecto, default
+
 **Firmware estable**:
 La versión de firmware que la guía recomienda para la isla, aunque haya una más nueva.
 _Avoid_: última versión, firmware recomendado
@@ -31,6 +39,18 @@ _Avoid_: última versión, firmware recomendado
 **Airtime**:
 El tiempo que un nodo ocupa el canal de radio mientras transmite. Es limitado y lo comparte toda la malla.
 _Avoid_: tiempo de aire, uso del canal
+
+**SNR**:
+Cuánto más fuerte que el ruido llega una señal, en dB. Mientras más alto, mejor se escucha; puede ser negativo.
+_Avoid_: calidad de señal, RSSI (que mide otra cosa)
+
+**ChUtil**:
+El porcentaje del tiempo que un nodo de Meshtastic nota el canal de radio ocupado, por él o por otros. Mide la congestión de la zona.
+_Avoid_: uso del canal (sin decir ChUtil)
+
+**AirUtilTX**:
+El porcentaje del tiempo que un nodo de Meshtastic pasa transmitiendo. Es su parte del airtime.
+_Avoid_: airtime (que es el tiempo, no el porcentaje)
 
 ## Lugares y roles
 
@@ -69,9 +89,25 @@ Rol de Meshtastic para infraestructura fija con buena línea de vista, que retra
 **ROUTER_LATE**:
 Rol de Meshtastic para infraestructura fija que retransmite después de los demás, para llenar huecos de cobertura.
 
+**Portátil**:
+Un nodo que se mueve contigo: en la mano, en la mochila o en el carro. Es uno de los lugares, no un rol.
+_Avoid_: portable, nodo móvil, nodo personal
+
+**Nodo base**:
+El nodo fijo de Meshtastic en tu casa, con el rol `CLIENT_BASE`. En los pasos se abrevia BASE.
+_Avoid_: base (sola, en minúscula), estación base
+
 **Favorito**:
 Un nodo marcado en la lista de favoritos de otro nodo de Meshtastic. Cambia cómo lo trata `CLIENT_BASE` y si su salto cuenta.
 _Avoid_: nodo preferido, contacto favorito
+
+**Zero-Cost Hop**:
+Un salto de Meshtastic que no se descuenta del Hop limit, porque el mensaje viene de un `ROUTER` o `ROUTER_LATE` favorito. El primer salto siempre cuenta.
+_Avoid_: salto gratis, salto cero
+
+**Off-grid**:
+El modo de MeshCore en que un Companion retransmite, para un grupo sin repeaters al alcance. Usa frecuencias distintas a las de la malla.
+_Avoid_: client repeat, modo repetidor
 
 ## Mensajes
 
@@ -91,6 +127,10 @@ _Avoid_: inundación, broadcast
 Un mensaje para todos los que tienen el mismo canal. Viaja por flood.
 _Avoid_: broadcast, mensaje público, mensaje de grupo
 
+**Canal primario**:
+El canal principal de un nodo de Meshtastic, que en la isla es el público (LongFast). Ahí se escoge la precisión de la posición que ve todo el mundo.
+_Avoid_: canal principal, canal 0
+
 **Mensaje directo**:
 Un mensaje para un solo contacto. En MeshCore sigue una ruta fija cuando ya se conoce.
 _Avoid_: DM, mensaje privado
@@ -99,9 +139,49 @@ _Avoid_: DM, mensaje privado
 El mensaje con que un nodo de MeshCore se anuncia para que los demás lo conozcan. Puede ser zero-hop (solo los vecinos) o flood.
 _Avoid_: anuncio, beacon
 
+**Traceroute**:
+La prueba que enseña por qué nodos pasa un mensaje hasta llegar a otro nodo. En la app de MeshCore se llama Path trace.
+_Avoid_: rastreo, trazado de ruta
+
 **Colisión**:
 Cuando dos nodos transmiten a la vez en el mismo canal y ninguno de los dos mensajes se recibe.
 _Avoid_: interferencia, choque
+
+## Internet y mapas
+
+**MQTT**:
+La vía por internet por donde los mensajes de la malla de Meshtastic llegan a los mapas web.
+_Avoid_: la nube, el servidor
+
+**Gateway**:
+Un nodo de Meshtastic que sube a MQTT los mensajes que escucha por radio.
+_Avoid_: puente, puerta de enlace, pasarela
+
+**Uplink**:
+El ajuste de un canal que deja subir sus mensajes de la radio a MQTT. En el canal primario va encendido.
+_Avoid_: subida
+
+**Downlink**:
+El ajuste de un canal que deja bajar mensajes de MQTT a la radio. En el canal primario va apagado, para no congestionar la malla.
+_Avoid_: bajada
+
+## Acceso y administración
+
+**Contraseña de admin**:
+La que deja cambiar la configuración de un Repeater o un Room Server. En la app sale como Admin password.
+_Avoid_: clave, contraseña maestra
+
+**Guest password**:
+La contraseña de invitado de MeshCore. En un Repeater deja ver estadísticas; en un Room Server deja leer y escribir.
+_Avoid_: contraseña pública, clave del grupo
+
+**Public Key**:
+La llave de un nodo que se puede compartir. La Private Key es su otra mitad y nunca se comparte.
+_Avoid_: clave pública
+
+**Admin Key**:
+La Public Key de otro nodo, guardada en un nodo de Meshtastic para autorizarlo a administrarlo a distancia. Caben 3.
+_Avoid_: contraseña de admin (que es de MeshCore)
 
 ## Ajuste de un Repeater
 

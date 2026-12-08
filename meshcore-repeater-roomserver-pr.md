@@ -32,7 +32,7 @@ Teléfono  ── Bluetooth ──  Companion  ── radio LoRa ──  Repeate
 
 ### Paso 1. Prepara los nodos
 
-1. Ten tu Companion listo y conectado a la app. Si no lo tienes, empieza por la [guía de Companion](meshcore-companion-pr.md).
+1. Ten tu Companion listo y conectado a la app. Si no lo tienes, empieza por la [guía de Companion](meshcore-companion-pr.md#tu-primer-companion-paso-a-paso).
 2. Busca el nodo que va a ser Repeater, un cable USB que pase datos y una computadora con Chrome o Edge.
 3. **Conecta la antena del Repeater antes de darle energía.** Transmitir sin antena puede dañar el radio.
 

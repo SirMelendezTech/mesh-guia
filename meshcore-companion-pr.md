@@ -22,6 +22,75 @@ Para nodos portátiles: en la mano, en la mochila o en el carro.
 
 Todos los nodos de la isla, companions y repeaters, tienen que usar el preset USA/Canada para que haya una sola malla. Si la comunidad MeshCore de PR publica un preset regional propio, ese reemplaza esta tabla.
 
+## Tu primer Companion, paso a paso
+
+Si es tu primer nodo de MeshCore, sigue estos pasos en orden. El resto de la guía es para consultar.
+
+**Necesitas:** un nodo compatible con MeshCore, su antena, un teléfono con la app MeshCore (de Liam Cottle), un cable USB que pase datos y una computadora con Chrome o Edge.
+
+### Paso 1. Conecta la antena
+
+Conecta la antena **antes** de encender el nodo o conectarlo por USB. Transmitir sin antena puede dañar el radio.
+
+**Debes ver:** la antena firme en su sitio. Si tu nodo la trae por dentro, sigue al paso 2.
+
+### Paso 2. Instala el firmware
+
+1. Conecta el nodo a la computadora por USB.
+2. Abre <https://flasher.meshcore.io/> y escoge tu nodo.
+3. Escoge **Companion BLE** y la versión v1.19.0. Si pregunta la frecuencia, escoge 915 MHz.
+4. La primera vez usa *Erase*. Borra todo lo que el nodo tenía guardado.
+5. Sigue las instrucciones y no desconectes el cable hasta que termine.
+
+**Debes ver:** el instalador termina sin errores y el nodo se reinicia.
+
+**Si la computadora no encuentra el nodo:** prueba otro cable. Muchos cables USB solo cargan.
+
+### Paso 3. Conéctalo al teléfono
+
+1. Enciende el Bluetooth y abre la app MeshCore. Acepta los permisos que pide.
+2. Busca tu nodo y conéctalo. Hazlo desde la app, no desde los ajustes de Bluetooth del teléfono.
+3. Escribe el PIN que sale en la pantalla del nodo. Si no tiene pantalla, prueba `123456`.
+
+**Debes ver:** tu nodo como conectado en la app.
+
+**Si no aparece:** confirma que instalaste Companion BLE. La variante USB no sale por Bluetooth.
+
+### Paso 4. Pon el radio de la isla
+
+Con otro radio, la malla no te escucha.
+
+1. Ve a Settings → Radio y escoge el preset USA/Canada (Recommended).
+2. Ve a Settings → Default Path Hash Size y escoge 2 Bytes.
+3. Cierra la app y vuelve a abrirla.
+
+**Debes ver:** 910.525, 62.5, SF7 y CR5 en Radio, y 2 Bytes en el path hash.
+
+### Paso 5. Ponle nombre y protege tu posición
+
+1. Ponle un nombre que te identifique, como `Coquí-Nocturno🐸`. Lo va a ver toda la malla.
+2. Deja la posición sin compartir. Si más adelante quieres salir en el mapa, mira §4.
+
+**Debes ver:** tu nombre nuevo en la app.
+
+### Paso 6. Envía tu primer mensaje
+
+1. Sal afuera o párate en una ventana. El concreto bloquea mucho la señal.
+2. Envía un Flood Advert, una sola vez, para que la malla te conozca.
+3. Abre el canal `Public`, escribe un saludo, por ejemplo "Prueba desde Caguas", y envíalo una sola vez.
+4. Espera un momento y mantén presionado el mensaje.
+
+**Debes ver:** qué repeaters retransmitieron tu mensaje.
+
+**Si no lo retransmitió ninguno:**
+
+- Confirma el radio del paso 4.
+- Busca un sitio más alto o más abierto. Un Companion necesita un Repeater al alcance.
+- Mira en <https://corescope.prmsh.com> si hay repeaters cerca de ti.
+- Pide ayuda en el [Discord de la comunidad](https://discord.gg/3v6rRhNRpD).
+
+**Ya estás en la malla.** Los demás ajustes están en §4.
+
 ## 2. Por qué estos valores
 
 - **910.525 MHz, 62.5 kHz, SF7, CR5** es el preset recomendado para USA/Canada. Muchas regiones dejaron SF11 con 250 kHz y pasaron a este perfil "narrow" porque entrega más mensajes: cada paquete ocupa menos tiempo en el aire y hay menos colisiones.
