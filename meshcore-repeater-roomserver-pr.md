@@ -242,7 +242,15 @@ Al terminar:
 
 **Si el Repeater es nuevo, sáltate esta sección.** Funciona con los valores de fábrica. Vuelve después de una semana, cuando sepas qué vecinos oye.
 
-Antes de retransmitir, cada repeater espera un tiempo al azar para no chocar con sus vecinos. Mientras más vecinos oye, más espacio necesita. Son tres ajustes: `txdelay` (mensajes de canal), `direct.txdelay` (mensajes directos) y `rxdelay` (espera antes de atender lo recibido, para dar prioridad a las señales fuertes). En la app pueden salir como TX delay, Direct TX delay y RX delay.
+Antes de retransmitir, cada repeater espera un tiempo al azar para no chocar con sus vecinos. Mientras más vecinos oye, más espacio necesita. Son tres ajustes:
+
+| Ajuste | En la app | Qué hace | De fábrica |
+|---|---|---|---|
+| `txdelay` | TX delay | Espera antes de retransmitir mensajes de canal | 0.5 |
+| `direct.txdelay` | Direct TX delay | Espera antes de retransmitir mensajes directos | 0.3 |
+| `rxdelay` | RX delay | Espera antes de atender lo recibido, para dar prioridad a las señales fuertes | 0 (no espera) |
+
+Para volver a los valores de fábrica, ponlos como salen en esta tabla.
 
 La forma más fácil es la [calculadora de repetidores](#/calculadora): pegas la lista de vecinos y te da los valores, los comandos y una prueba para comparar antes y después. Usa estas mismas tablas.
 
@@ -254,7 +262,13 @@ Primero, escoge según para qué sirve el repeater:
 | Enlace entre repeaters | Cerro Punta, Monte Jayuya, Maravilla, picos de El Yunque | Tabla de abajo | Tabla de abajo | Tabla de abajo |
 | Las dos cosas | Torres en lomas, edificios altos en Hato Rey o Condado | Tabla de abajo | Tabla de abajo | 0 |
 
-Para enlace y para las dos cosas, los valores dependen de cuántos vecinos cuentan. Cuentan los vecinos directos con SNR mayor de 0 dB que se escucharon en los últimos 14 días (Remote Management → Settings → Neighbours).
+Para enlace y para las dos cosas, los valores dependen de los **vecinos que cuentan**: los otros repeaters que el tuyo escucha bien y hace poco. Míralos en Remote Management → Settings → Neighbours. Un vecino cuenta si cumple las tres condiciones:
+
+- **Directo:** tu Repeater lo escucha sin otro repeater en el medio. Todos los que salen en Neighbours son directos.
+- **Buena señal:** su SNR es mayor de 0 dB. El SNR compara la señal con el ruido; mientras más alto, mejor se escucha.
+- **Reciente:** lo escuchó en los últimos 14 días.
+
+Por ejemplo, ves 6 vecinos. Dos tienen SNR negativo y otro lleva un mes sin escucharse. Esos 3 no cuentan, así que buscas el **3** en esta tabla:
 
 | Vecinos que cuentan | txdelay | direct.txdelay | rxdelay (solo enlace) |
 |---|---|---|---|
