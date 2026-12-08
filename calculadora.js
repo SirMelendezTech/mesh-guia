@@ -54,11 +54,19 @@ window.MeshCalc = (() => {
       helpSummary: "¿Qué son estos ajustes?",
       helpWhy: "Cuando dos repeaters retransmiten el mismo mensaje a la vez, chocan y nadie lo recibe. Para evitarlo, cada uno espera un tiempo al azar antes de retransmitir. Mientras más vecinos tiene, más espacio necesita.",
       terms: [
-        "Cuánto espera antes de retransmitir mensajes de canal (los que llegan a todos).",
-        "Lo mismo, para mensajes directos entre dos personas.",
-        "Espera antes de atender lo que recibe, para dar prioridad a las señales fuertes. En 0 no espera."
+        "Cuánto espera antes de retransmitir mensajes de canal (los que llegan a todos). De fábrica: 0.5.",
+        "Lo mismo, para mensajes directos entre dos personas. De fábrica: 0.3.",
+        "Espera antes de atender lo que recibe, para dar prioridad a las señales fuertes. En 0 no espera. De fábrica: 0."
       ],
       helpAdmin: "Necesitas acceso de administrador al repeater. Si no lo tienes, igual puedes calcular y compartir el enlace con quien lo administra.",
+      countSummary: "¿Qué vecinos cuentan?",
+      countIntro: "Son los otros repeaters que el tuyo escucha bien y hace poco. Un vecino cuenta si cumple las tres condiciones:",
+      countRules: [
+        "<strong>Directo:</strong> tu repeater lo escucha sin otro repeater en el medio. Todos los que salen en Neighbours son directos.",
+        "<strong>Buena señal:</strong> su SNR es mayor de 0 dB. El SNR compara la señal con el ruido; mientras más alto, mejor se escucha.",
+        "<strong>Reciente:</strong> lo escuchó en los últimos 14 días."
+      ],
+      countExample: "Por ejemplo, ves 6 vecinos. Dos tienen SNR negativo y otro lleva un mes sin escucharse. Esos 3 no cuentan, así que cuentan <strong>3</strong>. La calculadora hace esta cuenta por ti cuando pegas la lista.",
       hData: "1. Datos del repeater",
       roleLabel: "¿Para qué sirve este repeater?",
       roles: {
@@ -205,11 +213,19 @@ window.MeshCalc = (() => {
       helpSummary: "What are these settings?",
       helpWhy: "When two repeaters retransmit the same message at the same time, the packets collide and nobody gets it. To avoid that, each repeater waits a random time before retransmitting. The more neighbors it has, the more room it needs.",
       terms: [
-        "How long it waits before retransmitting channel messages (the ones everyone gets).",
-        "The same, for direct messages between two people.",
-        "A wait before handling what it receives, so strong signals go first. At 0 it doesn’t wait."
+        "How long it waits before retransmitting channel messages (the ones everyone gets). Default: 0.5.",
+        "The same, for direct messages between two people. Default: 0.3.",
+        "A wait before handling what it receives, so strong signals go first. At 0 it doesn’t wait. Default: 0."
       ],
       helpAdmin: "You need admin access to the repeater. If you don’t have it, you can still calculate and share the link with whoever runs it.",
+      countSummary: "Which neighbors count?",
+      countIntro: "They are the other repeaters that yours hears well and has heard recently. A neighbor counts if it meets all three conditions:",
+      countRules: [
+        "<strong>Direct:</strong> your repeater hears it with no other repeater in between. Every neighbor listed in Neighbours is direct.",
+        "<strong>Good signal:</strong> its SNR is above 0 dB. SNR compares the signal to the noise; the higher it is, the better the signal.",
+        "<strong>Recent:</strong> it was heard in the last 14 days."
+      ],
+      countExample: "For example, you see 6 neighbors. Two have a negative SNR and another hasn’t been heard in a month. Those 3 don’t count, so <strong>3</strong> count. The calculator does this for you when you paste the list.",
       hData: "1. Repeater details",
       roleLabel: "What does this repeater do?",
       roles: {
@@ -491,6 +507,14 @@ window.MeshCalc = (() => {
       <p>${s.helpWhy}</p>
       <dl class="calc-terms">${PARAMS.map((p, i) => `<dt><code>${p}</code></dt><dd>${s.terms[i]}</dd>`).join("")}</dl>
       <p>${s.helpAdmin}</p>
+    </div>
+  </details>
+  <details class="calc-help">
+    <summary>${s.countSummary}</summary>
+    <div>
+      <p>${s.countIntro}</p>
+      <ul>${s.countRules.map((x) => `<li>${x}</li>`).join("")}</ul>
+      <p>${s.countExample}</p>
     </div>
   </details>
 
