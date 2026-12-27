@@ -16,6 +16,10 @@ _Avoid_: plataforma, red, protocolo
 Un radio LoRa con firmware Meshtastic o MeshCore.
 _Avoid_: dispositivo, equipo, radio (para el nodo completo)
 
+**Alias**:
+El nombre con que una persona se identifica en la malla, en vez de su nombre real. Va en el nombre del nodo, entre el emoji y el número.
+_Avoid_: handle, apodo, usuario
+
 **Radio de la isla**:
 Los valores de radio que tienen que ser iguales en todos los nodos de una malla para que se escuchen: región, preset, frecuencia, bandwidth, spreading factor, coding rate y path hash.
 _Avoid_: configuración LoRa, parámetros de radio

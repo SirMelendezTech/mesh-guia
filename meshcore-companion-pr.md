@@ -68,7 +68,7 @@ Con otro radio, la malla no te escucha.
 
 ### Paso 5. Ponle nombre y protege tu posición
 
-1. Ponle un nombre que te identifique, como `Coquí-Nocturno🐸`. Lo va a ver toda la malla.
+1. Ponle tu emoji, tu alias y un número, como `🐸 Coquí 01`. Lo va a ver toda la malla. El formato está en [Cómo nombrar tu nodo](#como-nombrar-tu-nodo).
 2. Deja la posición sin compartir. Si más adelante quieres salir en el mapa, mira §4.
 
 **Debes ver:** tu nombre nuevo en la app.
@@ -90,6 +90,34 @@ Con otro radio, la malla no te escucha.
 - Pide ayuda en el [Discord de la comunidad](https://discord.gg/3v6rRhNRpD).
 
 **Ya estás en la malla.** Los demás ajustes están en §4.
+
+## Cómo nombrar tu nodo
+
+Esto es una sugerencia, no una regla. Un formato igual para todos hace más fácil saber de quién es cada nodo en los contactos y en el mapa. Es el mismo formato de la [guía de CLIENT y CLIENT_MUTE](meshtastic-pr-cliente-vs-mute.md#como-nombrar-tu-nodo), así que tus nodos se llaman igual en las dos mallas.
+
+**Formato:** `[emoji] [alias] [número]`
+
+- **Emoji:** uno por persona, el mismo en todos tus nodos. Antes de escogerlo, busca en tus contactos que nadie lo use y avisa en el [Discord de la comunidad](https://discord.gg/3v6rRhNRpD). El primero que lo usa se queda con él.
+- **Alias:** tu nombre en la malla, no tu nombre real.
+- **Número:** de dos cifras, según para qué usas el nodo: `01` tu Companion principal, `02` uno fijo en la casa, `03` el del carro. También puedes usar los 2 primeros caracteres de tu Public Key, como `F4`.
+
+Ejemplos:
+
+- `🐸 Coquí 01`: Companion principal.
+- `🐸 Coquí 02`: Companion fijo en la casa.
+- `🐸 Coquí 03`: Companion del carro.
+- `🥥 Mofongo F4`: Companion con los 2 primeros caracteres de su Public Key.
+
+**El número va por uso, no por equipo.** Si cambias el nodo por otro, el nuevo se queda con `01`.
+
+**No hagas esto:**
+
+- **No uses tu nombre real.** Tu Companion puede enviar su posición en los adverts. Tu nombre y dónde estás, juntos, dicen quién eres y dónde vives.
+- **No pongas el equipo en el nombre** (`T1000-E`, `Heltec`). Si lo cambias, el nombre ya no sirve.
+- **No uses un emoji distinto en cada nodo.** Es uno por persona.
+- **No uses el emoji de otra persona.**
+- **No pases de 23 bytes.** Si el advert lleva tu posición, MeshCore corta el nombre ahí sin avisar. Cada letra sin acento cuenta 1 byte; una letra con acento o la ñ, 2; un emoji, 4 o más.
+- **No uses estos caracteres:** `[ ] \ : , ? *`. MeshCore no acepta un nombre que los tenga.
 
 ## 2. Por qué estos valores
 
@@ -123,7 +151,7 @@ Hardware:
 
 1. **Instala el firmware** desde <https://flasher.meshcore.io/>: escoge tu dispositivo, luego Companion (BLE, USB o WiFi) y 915 MHz. La primera vez usa *Erase*.
 2. **Conéctate** desde la app (BLE) o desde la web app (USB o WiFi).
-3. **Ponle nombre al nodo**, algo que te identifique, como `Coquí-Nocturno🐸` o `MofongoMóvil📟`. El nombre viaja en los adverts.
+3. **Ponle nombre al nodo** con el formato de [Cómo nombrar tu nodo](#como-nombrar-tu-nodo), como `🐸 Coquí 01`. El nombre viaja en los adverts.
 4. **Radio:** Settings → Radio → preset USA/Canada (Recommended). Confirma que diga 910.525 / 62.5 / SF7 / CR5.
 5. **Path hash:** Settings → Default Path Hash Size = 2 Bytes. Después cierra la app y vuelve a abrirla.
 6. **TX power:** el máximo del radio, a menos que necesites estirar la batería (§7).
