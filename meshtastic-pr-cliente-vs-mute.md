@@ -66,8 +66,8 @@ Sin región, el nodo no transmite. Con otro preset, la malla no te escucha.
 ### Paso 5. Ponle nombre
 
 1. En Settings, entra a User.
-2. **Long Name:** un nombre que te identifique, como `Coquí Nocturno` o `Mofongo Móvil`.
-3. **Short Name:** hasta 4 letras o números sin acentos, como `COQI` o `MOFO`. También puede ser un solo emoji sencillo, como 🐸.
+2. **Long Name:** tu emoji, tu alias y un número, como `🐸 Coquí 01`. El formato está en [Cómo nombrar tu nodo](#como-nombrar-tu-nodo).
+3. **Short Name:** hasta 4 letras o números sin acentos, como `COQ1`, o solo tu emoji, como 🐸.
 4. Toca Save.
 
 **Debes ver:** tu nombre en la lista de nodos.
@@ -96,6 +96,39 @@ Sin región, el nodo no transmite. Con otro preset, la malla no te escucha.
 - Pide ayuda en el [Discord de la comunidad](https://discord.gg/3v6rRhNRpD).
 
 **Ya estás en la malla.** Ajusta después los intervalos (§6). MQTT (§7) es opcional.
+
+## Cómo nombrar tu nodo
+
+Esto es una sugerencia, no una regla. Un formato igual para todos hace más fácil saber de quién es cada nodo en la lista y en el mapa. Es el mismo formato de la [guía de Companion](meshcore-companion-pr.md#como-nombrar-tu-nodo), así que tus nodos se llaman igual en las dos mallas.
+
+**Long Name:** `[emoji] [alias] [número]`
+
+- **Emoji:** uno por persona, el mismo en todos tus nodos. Antes de escogerlo, busca en la lista de nodos que nadie lo use y avisa en el [Discord de la comunidad](https://discord.gg/3v6rRhNRpD). El primero que lo usa se queda con él.
+- **Alias:** tu nombre en la malla, no tu nombre real.
+- **Número:** de dos cifras, según para qué usas el nodo: `01` tu portátil principal, `02` tu nodo base, `03` el del carro.
+
+Ejemplos:
+
+- `🐸 Coquí 01`: portátil principal.
+- `🐸 Coquí 02`: nodo base en la casa.
+- `🐸 Coquí 03`: nodo del carro.
+- `🥥 Mofongo 01`: portátil principal de otra persona.
+
+**Short Name:** caben 4 bytes, así que el formato completo no entra. Escoge una de estas dos:
+
+- **Letras y número**, como `COQ1`, `COQ2`, `COQ3`. Se distingue cada nodo tuyo en el mapa.
+- **Solo tu emoji**, como 🐸. Es igual en todos tus nodos, así que en el mapa no se sabe cuál es cuál.
+
+**El número va por uso, no por equipo.** Si cambias el portátil por otro, el nuevo se queda con `01`.
+
+**No hagas esto:**
+
+- **No uses tu nombre real.** Tu nodo puede enviar su posición. Tu nombre y dónde estás, juntos, dicen quién eres y dónde vives.
+- **No pongas el equipo en el nombre** (`T-Echo`, `Heltec`). Si lo cambias, el nombre ya no sirve.
+- **No pongas el rol en el nombre** (`CLIENT`, `MUTE`). El mismo portátil cambia de rol en el campo (§6.4).
+- **No uses un emoji distinto en cada nodo.** Es uno por persona.
+- **No uses el emoji de otra persona.**
+- **No pases de 23 bytes en el Long Name.** Meshtastic acepta más, pero MeshCore corta el nombre ahí sin avisar. Cada letra sin acento cuenta 1 byte; una letra con acento o la ñ, 2; un emoji, 4 o más.
 
 ## 2. Qué hace cada rol
 
